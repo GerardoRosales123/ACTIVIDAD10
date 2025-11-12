@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <script>
+        class Convertidor {
+            constructor(pesos) {
+                this.pesos = pesos;
+            }
+            dolares() {
+                return this.pesos * 0.05421;
+            }
+            euros() {
+                return this.pesos * 0.04684;
+            }
+            libras() {
+                return this.pesos * 0.04088;
+            }
+            yen() {
+                return this.pesos * 8.316;
+            }
+            mostrarResultado() {
+                return "Pesos: " + this.pesos +
+                       " Dólares: " + this.dolares() +
+                       " Euros: " + this.euros() +
+                       " Libras: " + this.libras() +
+                       " Yen: " + this.yen();
+            }
+        }
+        function convertir() {
+            let pesos = parseFloat(prompt("Ingresa la cantidad en pesos :"));
+            let conv = new Convertidor(pesos);
+            console.log(conv.mostrarResultado());
+            document.getElementById("resultado").innerText = conv.mostrarResultado();
+        }
+    </script>
+</head>
+<body>
+    <h1>Convertidor de Divisas</h1>
+    <p id="resultado"></p>
+    <input type="button" value="Convertir" onclick="convertir()">
+</body>
+</html>
